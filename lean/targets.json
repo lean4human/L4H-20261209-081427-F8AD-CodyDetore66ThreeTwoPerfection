@@ -9,5 +9,34 @@
   "harness_revision": "3c7feca4c5b3db77c2eb837228d8c3240ce17095",
   "repository": "lean4human/L4H-20261209-081427-F8AD-CodyDetore66ThreeTwoPerfection",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Which simple graphs are $(3,2)$-perfect? In an induced subgraph $H$ of $G$, the perfection equality is\n$$\n\\chi^3_2(H)=\\left\\lceil\\frac{\\omega^3_2(H)}{2}\\right\\rceil.\n$$\nDoes this equality hold in every nonempty induced subgraph of $G$ exactly when $G$ admits a two-subcoloring? Does the same characterization hold for all induced subgraphs if the empty graph is given chromatic number zero? If positive palettes are required even for the empty induced subgraph, is the class of $(3,2)$-perfect graphs empty?",
+          "title": "The (3,2)-Perfection Problem (Cody–Detore Question 6.6)",
+          "value": "The question asks whether a single vertex coloring by two labels can characterize a numerical equality imposed separately on every induced subgraph. Such a criterion gives a common explanation for the finite-tree and cycle examples in the paper."
+        },
+        "zh": {
+          "statement": "哪些简单图是 $(3,2)$-完美图？对 $G$ 的诱导子图 $H$，完美性等式为\n$$\n\\chi^3_2(H)=\\left\\lceil\\frac{\\omega^3_2(H)}{2}\\right\\rceil.\n$$\n$G$ 的每个非空诱导子图都满足此等式，当且仅当 $G$ 存在二子染色吗？若约定空图的色数为零，在检验所有诱导子图时，同一刻画是否成立？若对空诱导子图也要求调色板大小为正整数，$(3,2)$-完美图类是否为空？",
+          "title": "(3,2)-完美性问题（Cody–Detore 问题 6.6）",
+          "value": "原问题要求刻画每个诱导子图均满足同一数值等式的图。若只需找到一种满足分量条件的二子染色，就能以同一结构判据说明论文中的有限树和圈为何满足该等式。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Brent Cody",
+          "Rose Detore"
+        ],
+        "locator": "arXiv:2601.04351v2, Section 6, p. 21, Question 6.6. The defining invariants and equality are in Definition 1.1(2)–(3), p. 2, and Definition 3.1, p. 8.",
+        "path": "README.md",
+        "prior_credit": "Cody and Detore posed Question 6.6 and established the finite-tree and cycle cases. TrureTuring formalized the classification by two-subcolorability and the effect of the empty graph convention.",
+        "revision": "e9319fd5d62fac2993001ae4c5d6b3acb3d0d92e",
+        "sha256": "b411ce6f54dee0f58ce490161b33724e247ea9ba965a71cb746e4ef674fe3635"
+      },
+      "state": "preparing",
+      "target_digest": "fce2a33a781b8d965d6f5afef1d0ab0b6dc4a125f64b790fddfacdd456642856"
+    }
+  }
 }
