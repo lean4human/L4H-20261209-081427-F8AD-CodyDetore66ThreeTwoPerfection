@@ -1,0 +1,109 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Each pair of endpoints is accompanied by an actual walk. The walk requirement excludes using an unreachable pair as a path witness.",
+      "clause": "graphs-and-geodesics",
+      "conclusion": "Using a walk and its endpoint distance from the same induced graph implements the geodesics on which both invariants are computed.",
+      "definitions": "A walk whose length equals the distance between its endpoints is shortest, and the weak upper bound selects the paths of at most two edges.",
+      "dependencies": "Mathlib supplies the simple graph distance and walks, and the final statement substitutes the same induced graph into each invariant.",
+      "hypotheses": "The mathematical domain has arbitrary simple graphs and vertex subsets, with no finiteness or connectedness assumption on either graph.",
+      "nonvacuity": "Paths of length two carry the three-vertex test. Paths of shorter length remain in the domain and have too few vertices to activate that test.",
+      "quantifiers": "The ambient graph ranges over every simple graph on the vertex type, and each bounded path test takes place in the chosen induced graph.",
+      "scope_and_credit": "Definition 1.1 at page 2 supplies bounded shortest paths and Definition 3.1 at page 8 places them inside each induced graph.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Sets of size zero, one or two satisfy the triple requirement vacuously. An empty vertex type has only the size-zero clique.",
+      "clause": "clique-number",
+      "conclusion": "The greatest attainable size equals the stated supremum because the possible sizes are bounded natural numbers and include zero.",
+      "definitions": "The Lean predicate uses inclusion in the parent vertex set, cardinality three, and membership in the support of a single bounded path.",
+      "dependencies": "The fixed upstream correspondence with set-valued cliques shows that all have at most four vertices, so finite sets represent them on arbitrary carriers.",
+      "hypotheses": "The parameter three counts distinct vertices and the witnessing path lies in the same induced graph whose clique number is under consideration.",
+      "nonvacuity": "A three-element subset does require a witness, and a separate witness can be chosen for each subset of a larger clique.",
+      "quantifiers": "There is an outer choice of a vertex set of the stated size, and every three-element subset has an existential choice of endpoints and path.",
+      "scope_and_credit": "The clique definition is Cody and Detore’s Definition 1.1 clause three. Trureturing supplies the finite cardinality correspondence for these parameters.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The empty graph admits the single positive label vacuously. Zero occurs solely through the separately stated empty-graph convention.",
+      "clause": "chromatic-number",
+      "conclusion": "Admissible palette sizes are precisely those supporting the required coloring. Taking their least element realizes the chromatic number.",
+      "definitions": "Filtering the vertex support by one label counts its distinct vertices of that color. The strict bound is fewer than three.",
+      "dependencies": "Mathlib supplies walk supports and finite sets. The local coloring predicate specializes the pinned upstream proper-coloring predicate.",
+      "hypotheses": "The palette is a positive natural number under the paper definition and the coloring is a total function to its finite set of labels.",
+      "nonvacuity": "When an induced graph has no finite admissible palette the least-element clause fails, so its perfection equality fails.",
+      "quantifiers": "For each positive palette an admissible coloring assigns a label to every vertex, and every bounded path is tested for each possible label.",
+      "scope_and_credit": "Cody and Detore define positive palettes and the pathwise color condition in Definition 1.1 clause two on page 2.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At clique size zero the ceiling is zero, and at odd clique size adding one before division rounds the half upward.",
+      "clause": "normalized-equality",
+      "conclusion": "The proposition enforces equality between the least admissible palette size and the ceiling of half the greatest attained clique size.",
+      "definitions": "The set of clique sizes has a greatest element and the set of admissible palettes has a least element. Adding one and dividing by two in the natural numbers gives the ceiling.",
+      "dependencies": "The predicate combines the two local invariants and makes the palette convention an explicit Boolean argument.",
+      "hypotheses": "The fixed parameter three makes the denominator in Definition 3.1 equal to two. Both invariant values are natural numbers here.",
+      "nonvacuity": "An inequality for arbitrary palette sizes would be weaker. Here each side uses a finite achieved extremum in the same graph.",
+      "quantifiers": "The two invariant values are existentially quantified for a single induced graph, whose vertex set is quantified in the final classification.",
+      "scope_and_credit": "The normalized clique equality comes from Cody and Detore’s Definition 3.1. The optional zero-palette case makes its empty-subgraph boundary explicit.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "An empty fiber has no component to test, and a singleton component is a clique. The empty graph admits the empty labeling.",
+      "clause": "two-subcoloring",
+      "conclusion": "The existence of this single labeling is exactly the structural criterion on the right of both classification equivalences.",
+      "definitions": "The graph induced by the fiber of a label supplies its connected components. The support of every such component is a clique in that graph.",
+      "dependencies": "The criterion uses Mathlib label fibers, induced graphs, connected-component supports and the clique predicate on each fiber.",
+      "hypotheses": "There are two available labels. A label can be unused because the function is required to be total and need not be surjective.",
+      "nonvacuity": "On a label fiber that contains a connected nonclique component, that labeling fails the stated condition.",
+      "quantifiers": "One total labeling of the ambient graph is chosen. The clique condition then holds for every label and every component of that label.",
+      "scope_and_credit": "Question 6.6 leaves the criterion open. The fixed Trureturing classification identifies two-subcolorability as the answer.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A nonempty ambient graph is itself among the tests. For an empty ambient graph the universal condition and the empty labeling both hold.",
+      "clause": "nonempty-classification",
+      "conclusion": "The equivalence proves necessity of the structural criterion and its sufficiency on all nonempty induced graphs.",
+      "definitions": "The nonemptiness guard is on the vertex subset. With the Boolean flag false, only the positive coloring palettes are considered.",
+      "dependencies": "The Lean target applies the local equality to the induced graph and applies the two-subcoloring predicate to the ambient graph.",
+      "hypotheses": "The ambient carrier remains arbitrary, and the induced graph takes all edges of the parent graph between the selected vertices.",
+      "nonvacuity": "The set of tests includes all nonempty subsets, with the whole graph providing a test whenever its carrier has a vertex.",
+      "quantifiers": "For every graph, every nonempty vertex subset must meet the equality, and one two-subcoloring of the whole graph is the equivalent condition.",
+      "scope_and_credit": "The first conjunct answers the external classification question under the nonempty convention used by the tree and cycle examples.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The empty graph has both invariant values zero under this convention, so the newly tested empty subset satisfies the equality.",
+      "clause": "zero-palette-classification",
+      "conclusion": "Allowing zero on the empty induced graph yields the same necessary-and-sufficient criterion as the nonempty convention.",
+      "definitions": "The true Boolean flag admits a zero palette exactly when the induced vertex carrier is empty, in addition to the positive palettes.",
+      "dependencies": "The equality uses its true flag for all induced subsets, while the right-hand side uses the common ambient coloring predicate.",
+      "hypotheses": "All subsets are quantified without a nonemptiness guard. Nonempty induced graphs still demand positive palettes.",
+      "nonvacuity": "The automatic empty test leaves every nonempty test in force, including the whole graph test on a nonempty ambient carrier.",
+      "quantifiers": "For every graph the equality is tested on every vertex subset, and the right-hand side again asks for a single ambient labeling.",
+      "scope_and_credit": "The second conjunct answers the same original classification using the zero convention. The later Trureturing theorem handles that convention explicitly.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The empty induced graph has clique number zero and least positive palette size one, so ceiling equality fails there.",
+      "clause": "literal-positive-palette",
+      "conclusion": "The negated universal equality says the class of graphs meeting the literal positive-palette requirement on all induced subgraphs is empty.",
+      "definitions": "The false Boolean flag keeps exactly the positive admissible palettes in the definition of the least palette size.",
+      "dependencies": "The same local definitions apply to the empty induced vertex type. No ambient finiteness or graph connectivity is needed.",
+      "hypotheses": "Every graph has the induced graph on its empty vertex subset, regardless of the size or connectedness of the ambient graph.",
+      "nonvacuity": "The empty subset is an actual counterinstance within the universal quantifier for each graph, including an empty ambient graph.",
+      "quantifiers": "For each ambient graph the negation covers the assertion that every vertex subset satisfies the positive-palette equality.",
+      "scope_and_credit": "This conjunct accounts for the literal combination of Cody and Detore’s two definitions. The fixed Trureturing result proves the boundary conclusion.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "d3c8d7bd0482162dd1ba2695367514f5ba13b3e6a9e6a411aceade3af79ac7ab",
+  "repository": "lean4human/L4H-20261209-081427-F8AD-CodyDetore66ThreeTwoPerfection",
+  "reviewer_operation": "site-review-1KKQ5u6clMhTdWKZSdp8D9F1MzpWz5WFHLi9bCDRDrc",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "Cody and Detore ask which graphs are 3, 2-perfect in Question 6.6 on page 21. Definition 1.1 on page 2 supplies the bounded shortest-path clique and positive-palette coloring. Definition 3.1 on page 8 requires the ceiling equality on every induced subgraph. Proposition 3.6 on page 10 and Corollary 5.14 with Table 1 on page 19 support the intended nonempty or zero-palette convention. The three conjuncts classify arbitrary graphs under the nonempty and zero-palette conventions and give the empty class under the literal positive-palette convention. The fixed upstream result verifies the full classification and preserves the clique supremum on arbitrary vertex types. The independent finite-tree question for all admissible parameters appears separately as Question 6.7.",
+  "source_digest": "b411ce6f54dee0f58ce490161b33724e247ea9ba965a71cb746e4ef674fe3635",
+  "target_id": "proposition"
+}
