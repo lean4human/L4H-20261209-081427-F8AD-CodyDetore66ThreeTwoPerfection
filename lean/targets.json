@@ -24,6 +24,30 @@
           "value": "原问题要求刻画每个诱导子图均满足同一数值等式的图。若只需找到一种满足分量条件的二子染色，就能以同一结构判据说明论文中的有限树和圈为何满足该等式。"
         }
       },
+      "review": {
+        "boundary_cases": "The empty induced graph has greatest clique size zero. Its least admissible palette is zero when the zero palette is allowed, and one when palettes must be positive. On an empty ambient graph the nonempty-subgraph condition is vacuous and the empty labeling witnesses two-subcolorability.",
+        "correspondence": {
+          "conclusion": "The target asks for two necessary-and-sufficient classifications by the same two-subcoloring condition and for the impossibility of the all-subsets positive-palette convention.",
+          "correspondence": "The Lean definitions realize the two extrema and the ceiling of half the greatest clique size. The three conjuncts give exact classifications under the two viable conventions and an empty class under the literal positive-palette convention.",
+          "definitions": "Each triple has its own possible witness among shortest paths of at most two edges. Every such path must contain fewer than three vertices of each color in a proper coloring. The induced graph supplies both the walks and the distance.",
+          "hypotheses": "The parameters are three vertices and two edges. The ambient graph is an arbitrary simple graph. The first equivalence tests nonempty induced graphs, while the second and third quantify over all vertex subsets.",
+          "reviewer": "site-review-1KKQ5u6clMhTdWKZSdp8D9F1MzpWz5WFHLi9bCDRDrc",
+          "scope": "The three conjuncts answer the one classification question by making its empty-subgraph ambiguity explicit. Two-subcolorability is the criterion from the subsequent Trureturing solution. Question 6.7 on all admissible parameters for finite trees remains a separate original question.",
+          "source_statement": "Question 6.6 on page 21 asks which graphs are 3, 2-perfect. Definition 1.1 on page 2 and Definition 3.1 on page 8 supply the invariants and the induced-subgraph equality."
+        },
+        "dependencies": "The target uses Mathlib simple graphs, induced subgraphs, walks, graph distance and cliques. The fixed Trureturing classification supplies the set-clique cardinality correspondence and serves as the solution citation.",
+        "domains": "The universal vertex type includes finite and infinite carriers and the empty type. Every vertex subset gives an induced graph, including disconnected induced graphs and the entire original graph.",
+        "evidence": {
+          "audit_sha256": "76949498ecdcaf085a8af938a0ff53bf768faff2862505a8c28a522da1785509",
+          "owner_pull_request": 1,
+          "proposal_sha256": "d3c8d7bd0482162dd1ba2695367514f5ba13b3e6a9e6a411aceade3af79ac7ab"
+        },
+        "nonvacuity": "For a nonempty ambient graph, its entire vertex set is among the nonempty subsets tested. Existentially requiring a least admissible palette excludes equality for any graph without a finite admissible coloring.",
+        "preparer": "site-publication-e9319fd5d62fac2993001ae4c5d6b3acb3d0d92e",
+        "reviewer": "site-review-1KKQ5u6clMhTdWKZSdp8D9F1MzpWz5WFHLi9bCDRDrc",
+        "source_sha256": "b411ce6f54dee0f58ce490161b33724e247ea9ba965a71cb746e4ef674fe3635",
+        "target_digest": "fce2a33a781b8d965d6f5afef1d0ab0b6dc4a125f64b790fddfacdd456642856"
+      },
       "source": {
         "authors": [
           "Brent Cody",
@@ -35,7 +59,7 @@
         "revision": "e9319fd5d62fac2993001ae4c5d6b3acb3d0d92e",
         "sha256": "b411ce6f54dee0f58ce490161b33724e247ea9ba965a71cb746e4ef674fe3635"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "fce2a33a781b8d965d6f5afef1d0ab0b6dc4a125f64b790fddfacdd456642856"
     }
   }
